@@ -1,0 +1,572 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stellar Vibe | Home</title>
+  <meta name="description" content="Stellar Vibe - 12 Zodiac vertical interactive homepage with quick check, traits, daily fortune, compatibility, and cosmic effects.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Orbitron:wght@600;700&family=Unica+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body class="stellar-body">
+  <div class="sky-backdrop">
+    <div class="video-layer">
+      <video id="home-bg-video" class="bg-video" autoplay muted loop playsinline preload="auto" poster="assets/media/home-poster.jpg">
+        <source src="assets/media/home.mp4" type="video/mp4">
+      </video>
+      <div class="video-tint"></div>
+    </div>
+    <div class="nebula" data-parallax="0.12"></div>
+    <div class="nebula nebula-2" data-parallax="0.18"></div>
+    <div class="starfield" aria-hidden="true"></div>
+    <div class="zodiac-wheel" id="zodiac-wheel" data-parallax="0.1">
+      <div class="wheel-core"></div>
+      <div class="wheel-ring"></div>
+    </div>
+  </div>
+
+  <header class="nav-bar glass-nav" id="nav-bar">
+    <div class="brand">
+      <div class="star-icon" aria-hidden="true">
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M60 5 72 42l38 6-30 24 10 38-30-22-30 22 10-38-30-24 38-6z" fill="url(#grad)" stroke="#7cf2ff" stroke-width="2"/>
+          <defs>
+            <linearGradient id="grad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#9d4edd"/><stop offset="1" stop-color="#00f5d4"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div>
+        <p class="brand-title">STELLAR VIBE</p>
+        <p class="brand-sub">12 Zodiac Experience</p>
+      </div>
+    </div>
+
+    <nav class="nav-links" id="nav-links">
+      <a href="#quick-check" data-target="quick-check">Zodiac Quick Check</a>
+      <a href="four-element.html">Four-Element Lab</a>
+      <a href="#fortune" data-target="fortune">Daily Fortune</a>
+      <a href="#compatibility" data-target="compatibility">Compatibility Test</a>
+    </nav>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="展开导航">
+      <svg viewBox="0 0 100 100" class="nav-toggle-star">
+        <polygon points="50,5 60,35 95,35 66,55 75,90 50,70 25,90 34,55 5,35 40,35" />
+      </svg>
+      <span class="nav-toggle-lines"></span>
+    </button>
+  </header>
+
+  <audio id="home-music" loop preload="auto" autoplay>
+    <source src="assets/media/home-music.mp3" type="audio/mpeg">
+  </audio>
+  <button class="music-toggle" id="home-music-toggle" aria-label="播放 / 暂停主页音乐">
+    <span class="music-icon">♪</span>
+    <span class="music-text">Music</span>
+  </button>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-inner">
+        <p class="hero-kicker">ZODIAC - COSMIC FLOW</p>
+        <h1 class="hero-title">STELLAR VIBE</h1>
+        <p class="hero-sub">Explore the Secrets of the 12 Zodiacs - Interactive Scroll Page</p>
+        <div class="hero-actions">
+          <a class="pill-btn" href="opening.html">View Opening Animation</a>
+          <a class="pill-btn ghost" href="#quick-check" data-target="quick-check">Start Exploring</a>
+        </div>
+      </div>
+      <div class="scroll-indicator">
+        <span class="indicator-text">Scroll Down to Explore</span>
+        <div class="indicator-star"></div>
+      </div>
+    </section>
+
+        <section class="module module-quick" id="quick-check">
+      <div class="module-header">
+        <div class="module-title">
+          <span class="title-star"></span>
+          <div>
+            <p class="eyebrow">Module 01</p>
+            <h2>12 Zodiacs · Quick Check</h2>
+          </div>
+        </div>
+      </div>
+      <div class="zodiac-quick-check" id="zodiac-quick-check">
+        <style>
+          .zodiac-quick-check {
+            position: relative;
+            margin-top: 12px;
+            padding: 26px;
+            border-radius: 22px;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            backdrop-filter: none;
+            overflow: hidden;
+          }
+          .zodiac-quick-check::before,
+          .zodiac-quick-check::after {
+            display: none;
+          }
+          .zodiac-quick-check::after {
+            display: none;
+          }
+          .zodiac-ring-shell {
+            position: relative;
+            display: grid;
+            place-items: center;
+            min-height: 520px;
+          }
+          .zodiac-ring-circle {
+            position: relative;
+            width: clamp(340px, 82vw, 760px);
+            height: clamp(340px, 82vw, 760px);
+            max-height: 760px;
+          }
+          .zodiac-ring-circle::before {
+            content: '';
+            position: absolute;
+            inset: 16%;
+            border-radius: 50%;
+            border: 1px dashed rgba(255, 255, 255, 0.16);
+            box-shadow: 0 0 40px rgba(157, 78, 221, 0.25);
+            opacity: 0.6;
+          }
+          .zodiac-ring-items {
+            position: absolute;
+            inset: 0;
+          }
+          .zodiac-ring-item {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-size: 42px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(10px);
+            transform: translate(calc(-50% + var(--pos-x, 0px)), calc(-50% + var(--pos-y, 0px))) scale(1);
+            transition: transform 0.35s ease, box-shadow 0.35s ease, opacity 0.35s ease;
+            cursor: pointer;
+          }
+          .zodiac-ring-item::after {
+            content: '';
+            position: absolute;
+            inset: 12%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.08), transparent 60%);
+            opacity: 0.7;
+          }
+          .zodiac-ring-item .zodiac-ring-dot {
+            position: absolute;
+            bottom: 6px;
+            right: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--dot-color, currentColor);
+            box-shadow: 0 0 10px var(--dot-color, currentColor);
+          }
+          .zodiac-ring-item .zodiac-ring-icon {
+            position: relative;
+            z-index: 1;
+          }
+          .zodiac-ring-item:hover {
+            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55), 0 0 14px rgba(157, 78, 221, 0.35);
+            transform: translate(calc(-50% + var(--pos-x, 0px)), calc(-50% + var(--pos-y, 0px))) scale(1.08);
+          }
+          .zodiac-ring-item.active {
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6), 0 0 18px rgba(66, 184, 221, 0.6);
+            transform: translate(calc(-50% + var(--pos-x, 0px)), calc(-50% + var(--pos-y, 0px))) scale(1.12);
+          }
+          .zodiac-ring-core {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: min(420px, 70vw);
+            min-height: 240px;
+            transform: translate(-50%, -50%);
+            border-radius: 22px;
+            background: rgba(5, 2, 24, 0.55);
+            border: none;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+          }
+          .zodiac-ring-visual {
+            display: none;
+          }
+          .zodiac-ring-content {
+            position: relative;
+            z-index: 1;
+            padding: 22px 22px 18px;
+            color: #f8f9ff;
+            text-align: left;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+          }
+          .zodiac-ring-placeholder {
+            text-align: center;
+            color: #f0f2ff;
+            opacity: 0.8;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+          }
+          .zodiac-ring-placeholder.hidden {
+            opacity: 0;
+            transform: translateY(-6px);
+            pointer-events: none;
+          }
+          .zodiac-ring-detail {
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+          }
+          .zodiac-ring-detail.show {
+            opacity: 1;
+            transform: translateY(0);
+          }
+          .zodiac-ring-detail-body {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+          }
+          .zodiac-ring-symbol-badge {
+            width: 86px;
+            height: 86px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 40px;
+            color: #fff;
+            border: 2px solid #9d4edd;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+            background: rgba(255, 255, 255, 0.08);
+            flex-shrink: 0;
+          }
+          .zodiac-ring-name {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            color: #ffffff;
+          }
+          .zodiac-ring-info {
+            margin: 4px 0 6px;
+            color: #cbd0ff;
+            font-size: 14px;
+            letter-spacing: 0.3px;
+          }
+          .zodiac-ring-personality {
+            margin: 0 0 8px;
+            color: #f5f6ff;
+            font-size: 16px;
+            line-height: 1.5;
+            letter-spacing: 0.2px;
+          }
+          .zodiac-ring-extended {
+            margin: 0;
+            color: #cccccc;
+            font-size: 12px;
+            letter-spacing: 0.2px;
+          }
+          @media (max-width: 768px) {
+            .zodiac-quick-check {
+              padding: 18px;
+            }
+            .zodiac-ring-shell {
+              min-height: 420px;
+            }
+            .zodiac-ring-circle {
+              width: clamp(300px, 90vw, 520px);
+              height: clamp(300px, 90vw, 520px);
+            }
+            .zodiac-ring-item {
+              width: 72px;
+              height: 72px;
+              font-size: 32px;
+            }
+            .zodiac-ring-core {
+              width: 82vw;
+              min-height: 210px;
+            }
+            .zodiac-ring-name {
+              font-size: 20px;
+            }
+            .zodiac-ring-info {
+              font-size: 12px;
+            }
+            .zodiac-ring-personality {
+              font-size: 14px;
+            }
+            .zodiac-ring-extended {
+            font-size: 10px;
+          }
+            .zodiac-ring-symbol-badge {
+              width: 72px;
+              height: 72px;
+              font-size: 32px;
+            }
+          }
+        </style>
+        <div class="zodiac-ring-shell">
+          <div class="zodiac-ring-circle">
+            <div class="zodiac-ring-items" id="zodiac-ring-items"></div>
+            <div class="zodiac-ring-core">
+              <div class="zodiac-ring-visual" id="zodiac-ring-visual" aria-hidden="true"></div>
+              <div class="zodiac-ring-content">
+                <p class="zodiac-ring-placeholder" id="zodiac-ring-placeholder">Click a zodiac symbol to view details</p>
+                <div class="zodiac-ring-detail" id="zodiac-ring-detail">
+                  <div class="zodiac-ring-detail-body">
+                    <div class="zodiac-ring-symbol-badge" id="zodiac-ring-symbol-badge">?</div>
+                    <div class="zodiac-ring-text">
+                      <p class="zodiac-ring-name" id="zodiac-ring-name">Aries</p>
+                      <p class="zodiac-ring-info" id="zodiac-ring-info">Mar 21 - Apr 19 · Fire</p>
+                      <p class="zodiac-ring-personality" id="zodiac-ring-personality">Energetic and bold; loves challenges and moves fast.</p>
+                      <p class="zodiac-ring-extended" id="zodiac-ring-extended">Lucky color: orange-red | Lucky number: 7 | Ruler: Mars</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="trail-bridge" aria-hidden="true"></div>
+    </section>
+
+    <section class="module module-month" id="month-check">
+      <div class="module-header">
+        <div class="module-title">
+          <span class="title-star"></span>
+          <div>
+            <p class="eyebrow">Module 02</p>
+            <h2>Month Sign Finder · 月份星座查询</h2>
+          </div>
+        </div>
+        <p class="module-note">选择月份与日期，立即定位你的主星座与元素。</p>
+      </div>
+      <div class="month-grid">
+        <div class="month-form glass-panel">
+          <p class="form-title">输入你的月份 / 日期</p>
+          <div class="form-row dual">
+            <label>
+              月份
+              <select id="mc-month" aria-label="选择月份">
+                <option value="1">1 月</option>
+                <option value="2">2 月</option>
+                <option value="3">3 月</option>
+                <option value="4">4 月</option>
+                <option value="5">5 月</option>
+                <option value="6">6 月</option>
+                <option value="7">7 月</option>
+                <option value="8">8 月</option>
+                <option value="9">9 月</option>
+                <option value="10">10 月</option>
+                <option value="11">11 月</option>
+                <option value="12">12 月</option>
+              </select>
+            </label>
+            <label>
+              日期
+              <input type="number" id="mc-day" min="1" max="31" value="15" aria-label="选择日期">
+            </label>
+          </div>
+          <div class="hint">提示：星座交界日上下 2 天可能感受双星座特质。</div>
+        </div>
+        <div class="month-result glass-panel">
+          <div class="result-head">
+            <div class="result-symbol" id="mc-symbol">♈</div>
+            <div>
+              <p class="result-label">你的星座</p>
+              <h3 class="result-name" id="mc-name">白羊座 Aries</h3>
+              <p class="result-dates" id="mc-dates">3月21日 - 4月19日 · 火象</p>
+            </div>
+          </div>
+          <p class="result-traits" id="mc-traits">勇敢 · 直接 · 行动力</p>
+          <p class="result-tip" id="mc-tip">今日建议：保持节奏与专注，就能让灵感顺势落地。</p>
+          <div class="result-meta">
+            <span id="mc-element" class="pill-mini">FIRE</span>
+            <span id="mc-keywords" class="pill-mini ghost">热情 / 直接 / 冲劲</span>
+          </div>
+          <div class="cusp">
+            <p class="cusp-title">交界星座</p>
+            <p class="cusp-body" id="mc-cusp">前后星座：双鱼 · 金牛</p>
+          </div>
+        </div>
+      </div>
+      <div class="trail-bridge" aria-hidden="true"></div>
+    </section>
+
+    <section class="module module-fortune" id="fortune">
+      <div class="module-header">
+        <div class="module-title">
+          <span class="title-star"></span>
+          <div>
+            <p class="eyebrow">Module 03</p>
+            <h2>Daily Fortune · Real-Time Update</h2>
+          </div>
+        </div>
+        <div class="date-picker">
+          <label for="fortune-date">选择日期</label>
+          <input type="date" id="fortune-date">
+        </div>
+      </div>
+      <div class="fortune-track">
+        <button class="slider-btn" id="fortune-prev" aria-label="上一组">‹</button>
+        <div class="fortune-canvas" id="fortune-canvas">
+          <div class="fortune-row" id="fortune-row">
+            <!-- 运势卡片由 JS 注入 -->
+          </div>
+        </div>
+        <button class="slider-btn" id="fortune-next" aria-label="下一组">›</button>
+      </div>
+    </section>
+
+    <section class="module module-compat" id="compatibility">
+      <div class="module-header">
+        <div class="module-title">
+          <span class="title-star"></span>
+          <div>
+            <p class="eyebrow">Module 04</p>
+            <h2>Zodiac Compatibility · Unlock Match Rate</h2>
+          </div>
+        </div>
+      </div>
+      <div class="compat-grid">
+        <form class="compat-form glass-panel" id="compat-form">
+          <div class="form-row">
+            <label for="your-sign">你的星座</label>
+            <select id="your-sign"></select>
+          </div>
+          <div class="form-row">
+            <label for="partner-sign">TA 的星座</label>
+            <select id="partner-sign"></select>
+          </div>
+          <button type="submit" class="pill-btn wide">Test · 测试</button>
+          <div class="aux-links">
+            <a href="four-element.html" class="aux-pill">Four-Element Lab</a>
+            <a href="#quick-check" class="aux-pill ghost" data-target="quick-check">Zodiac Quick Check</a>
+          </div>
+        </form>
+        <div class="compat-result glass-panel" id="compat-result">
+          <p class="result-label">Match Rate</p>
+          <p class="result-score" id="result-score">--%</p>
+          <div class="result-stars" id="result-stars"></div>
+          <div class="result-detail" id="result-detail">完成测试后显示匹配分析</div>
+          <div class="result-tags" id="result-tags"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="module module-outro" id="outro">
+      <div class="module-header">
+        <div class="module-title">
+          <span class="title-star"></span>
+          <div>
+            <p class="eyebrow">Module 05</p>
+            <h2>Cosmic Outro · 下一站去向</h2>
+          </div>
+        </div>
+        <p class="module-note">快速回顾今天探索的收获，并选择你的下一步行动。</p>
+      </div>
+      <div class="outro-shell">
+        <div class="outro-left glass-panel">
+          <p class="outro-kicker">YOU UNLOCKED</p>
+          <h3 class="outro-title">Four-Element Energy · Zodiac Insights</h3>
+          <p class="outro-desc">保持节奏、继续探索：留下你的星座足迹，或跳转到四象实验室生成个性化能量图。</p>
+          <div class="outro-actions">
+            <a class="pill-btn wide" href="#top">↑ Back to Top</a>
+            <a class="pill-btn ghost" href="four-element.html">进入 Four-Element Lab</a>
+          </div>
+          <div class="outro-tags">
+            <span>今日元素 · Focus</span>
+            <span>交界提示 · Cusp</span>
+            <span>能量肖像 · Portrait</span>
+          </div>
+        </div>
+        <div class="outro-right">
+          <div class="outro-card glass-panel">
+            <p class="card-label">今日提示</p>
+            <p class="card-body">将最强的 1 个元素用在今天的关键决策里，保持节奏与自洽。</p>
+          </div>
+          <div class="outro-card glass-panel">
+            <p class="card-label">探索路线</p>
+            <p class="card-body">· 回顾 12 宫性格速查<br>· 生成四象能量肖像<br>· 进行匹配与运势刷新</p>
+          </div>
+          <div class="outro-mini">
+            <span class="mini-dot"></span>
+            <p class="mini-text">保持好奇，宇宙正在回应你的频率。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer">
+    <div class="footer-line" aria-hidden="true"></div>
+    <div class="footer-content">
+      <p>? 2025 STELLAR VIBE · Cosmic Zodiac Experience</p>
+      <div class="footer-links">
+        <a href="mailto:contact@stellarvibe.com">contact@stellarvibe.com</a>
+        <button class="back-top" id="back-top" aria-label="Back to top">
+          <span>↑</span>
+          <small>Back to Top</small>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <div id="popup-overlay" class="popup-overlay" role="dialog" aria-modal="true">
+    <div class="popup-card" id="popup-card">
+      <button id="popup-close" class="popup-close" aria-label="Close popup">×</button>
+      <span class="popup-star-deco" aria-hidden="true">★</span>
+      <div class="popup-top">
+        <div class="popup-symbol" id="popup-symbol">?</div>
+        <div class="popup-title" id="four-popup-title">Aries</div>
+      </div>
+      <div class="popup-info">
+        <span class="popup-dates" id="popup-dates">Mar 21 - Apr 19</span>
+        <span class="popup-element" id="popup-element">FIRE</span>
+      </div>
+      <div class="popup-section">
+        <p class="popup-label">Core Traits</p>
+        <p class="popup-traits" id="popup-traits">Brave · Direct · Action</p>
+      </div>
+      <div class="popup-section">
+        <p class="popup-label">Best Match</p>
+        <p class="popup-compat" id="popup-compat">Leo · Sagittarius</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js"></script>
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

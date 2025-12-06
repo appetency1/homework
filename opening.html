@@ -1,0 +1,57 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stellar Vibe | 开场动画</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js" as="script">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/opening.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased">
+  <div id="page-transition" class="page-transition">
+    <div class="transition-ring"></div>
+    <div class="transition-sweep"></div>
+  </div>
+  <audio id="opening-music" loop preload="auto" autoplay>
+    <source src="assets/media/opening-music.mp3" type="audio/mpeg">
+  </audio>
+  <div id="opening-container">
+    <div id="opening-overlay" class="opening-overlay opening-bg">
+      <div class="video-layer">
+        <video id="bg-video" class="bg-video" autoplay muted loop playsinline preload="auto" poster="assets/media/opening-poster.jpg">
+          <source src="assets/media/opening.mp4" type="video/mp4">
+        </video>
+        <div class="video-tint"></div>
+      </div>
+      <div class="nebula nebula-a lazy-hide"></div>
+      <div class="nebula nebula-b lazy-hide"></div>
+            <div id="starfield" class="starfield lazy-hide"></div>
+      <div id="symbol-container" class="zodiac-container">
+        <div class="zodiac-symbol">&#9800;</div><div class="zodiac-symbol">&#9801;</div><div class="zodiac-symbol">&#9802;</div>
+        <div class="zodiac-symbol">&#9803;</div><div class="zodiac-symbol">&#9804;</div><div class="zodiac-symbol">&#9805;</div>
+        <div class="zodiac-symbol">&#9806;</div><div class="zodiac-symbol">&#9807;</div><div class="zodiac-symbol">&#9808;</div>
+        <div class="zodiac-symbol">&#9809;</div><div class="zodiac-symbol">&#9810;</div><div class="zodiac-symbol">&#9811;</div>
+      </div>
+      <div class="pulsar-lock" id="pulsar-lock" role="button" aria-label="长按解锁进入主页">
+        <div class="pulsar-glow"></div>
+        <div class="pulsar-ring"></div>
+        <div class="pulsar-core"></div>
+        <p class="pulsar-label"></p>
+      </div>
+      <div class="center-enter-btn hidden-enter" id="enter-button">ENTER</div>
+      <div id="opening-title" class="opening-title">
+        <span class="letter">S</span><span class="letter">T</span><span class="letter">E</span><span class="letter">L</span><span class="letter">L</span><span class="letter">A</span><span class="letter">R</span>
+        <span class="letter">V</span><span class="letter">I</span><span class="letter">B</span><span class="letter">E</span>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="js/opening.js"></script>
+</body>
+</html>
+
